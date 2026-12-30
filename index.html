@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flau do Sertão &amp; Gourmet</title>
+<style>
+:root{--bg:#f2f8fb;--card:#fff;--txt:#24163a;--sub:#665c7a;--line:#d9e5ee;--uva:#6b2d8c;--on:#fff;--manga:#ffb81c;--color-scheme:light}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#171020;--card:#241a31;--txt:#f4eefb;--sub:#b9adca;--line:#3b2e4c;--uva:#c58be6;--on:#1d0f2b}}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--txt);padding:calc(16px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));max-width:520px;margin:auto;line-height:1.4}
+h1{color:var(--uva);font-size:1.5rem;margin-bottom:10px}h2{font-size:1.05rem;margin-bottom:8px}
+section{display:none}section.on{display:block}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+label{display:block;font-size:.85rem;color:var(--sub);margin-bottom:8px}
+input,select{width:100%;font:inherit;font-size:1rem;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:none;color:var(--txt);border-radius:10px;padding:8px 12px}
+.p{width:100%;background:var(--uva);color:var(--on);border:0;font-weight:bold;padding:13px}
+.big{font-size:2rem;font-weight:bold}small,.s{color:var(--sub);font-size:.85rem}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--manga)}
+.al{border-left:6px solid var(--c)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.potes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.pote{height:120px;border:3px solid var(--uva);border-top-width:9px;border-radius:8px 8px 22px 22px;display:flex;align-items:flex-end;overflow:hidden;margin-bottom:4px}
+.pote i{width:100%;background:var(--manga)}
+.ch{display:flex;align-items:flex-end;gap:4px;height:170px}
+.ch div{flex:1;text-align:center;font-size:.65rem}.ch i{display:block;border-radius:6px 6px 0 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0}nav button.on{background:var(--uva);color:var(--on);font-weight:bold}
+
+body{background-image:radial-gradient(#ff7a0030 3px,transparent 4px),radial-gradient(#e6007e28 3px,transparent 4px);background-size:46px 46px;background-position:0 0,23px 23px}
+header{background:linear-gradient(135deg,#e6007e,#ff7a00 60%,#ffd000);border-radius:22px;padding:18px 14px 26px;margin-bottom:14px;text-align:center;position:relative;overflow:hidden}
+header h1{color:#fff;margin:0;font-size:1.7rem;text-shadow:0 2px 0 #7a0044}
+header p{font-size:1.5rem;letter-spacing:8px}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#00a86b 0 20px,#0091ea 20px 40px,#7b2cbf 40px 60px,#fff 60px 80px)}
+.c{border:2px solid #ff7a00;border-top-width:8px}
+.c:nth-of-type(even){border-color:#e6007e}
+h2{color:var(--uva)}
+.p,nav button.on{background:linear-gradient(90deg,#7b2cbf,#e6007e);color:#fff}
+.bar i{background:linear-gradient(90deg,#00a86b,#ffd000,#ff7a00)}
+.cart{color:#fff;border-radius:18px;padding:14px;margin-top:12px;box-shadow:inset -14px 0 0 #0002}
+.cart b{display:block;font-size:1.7rem}
+</style>
+</head>
+<body>
+<header><p>🌵🍧☀️🍓🥥</p><h1>Flau do Sertão &amp; Gourmet</h1></header>
+<label>Mês<select id="mes"></select></label>
+<div id="aviso" class="s"></div>
+
+<section id="t0" class="on">
+ <div id="alerta" class="c al"></div>
+ <div class="c"><h2>Registrar venda</h2>
+  <label>Data<input type="date" id="data" min="2027-01-01" max="2027-12-31"></label>
+  <div class="g">
+   <label>Gourmet (R$ 5)<input type="number" id="qg" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+   <label>do Sertão (R$ 2)<input type="number" id="qt" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+  </div>
+  <label>Desconto da promoção (R$)<input type="number" id="dc" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
+  <p style="margin-bottom:8px">Total: <b id="tot">R$ 0,00</b></p>
+  <button class="p" id="salvar">Salvar venda</button>
+  <p class="s" id="msg" role="status"></p>
+ </div>
+ <div class="c"><h2>Minha meta do mês</h2>
+  <label>Flaus por semana<input type="number" id="meta" min="1" step="1" inputmode="numeric"></label>
+  <div class="g"><button id="smeta" class="p">Salvar meta</button><button id="pmeta">Voltar ao padrão</button></div>
+  <p class="s" id="mm" role="status"></p>
+ </div>
+ <div class="c" id="resumo"></div>
+ <div class="c"><h2>Vendas do mês</h2><div id="lista"></div></div>
+</section>
+
+<section id="t1">
+ <div class="c" id="balanco"></div>
+ <div id="potes"></div>
+ <div class="c"><h2>Registrar gasto</h2>
+  <label>Data<input type="date" id="gd" min="2027-01-01" max="2027-12-31"></label>
+  <label>Com o que gastou<input id="gn" maxlength="60" placeholder="Ex.: leite, sacos, gasolina"></label>
+  <div class="g"><label>Valor (R$)<input type="number" id="gv" min="0.01" step="0.01" inputmode="decimal"></label>
+  <label>Sai da carteira<select id="gw"></select></label></div>
+  <button class="p" id="sg">Salvar gasto</button><p class="s" id="gm" role="status"></p>
+ </div>
+ <div class="c"><h2>Gastos do mês</h2><div id="gastos"></div></div>
+</section>
+
+<section id="t2">
+ <div class="c"><h2>Meta de vendas em 2027</h2><div class="ch" id="graf"></div><small>Roxo: calor. Azul: frio.</small></div>
+ <div class="c" id="meses"></div>
+ <div class="c"><h2>Salário garantido</h2>
+  <p>Nos 9 meses de calor, guarde <b>R$ 229,60</b> por mês na reserva: <b>R$ 2.066,40</b>.</p>
+  <p>Nos 3 meses de frio, o pote Salário rende R$ 131,20. Tire <b>R$ 98,40</b> da reserva e mantenha <b>R$ 229,60</b> em casa.</p>
+  <p>Sobram <b>R$ 1.771,20</b> na reserva. Se guardar também os 20% dos meses de frio (R$ 131,20 cada), sobram R$ 2.164,80.</p>
+  <small>Conta feita com as metas padrão (70 e 40) e válida se forem batidas.</small>
+ </div>
+ <div class="c"><h2>Cópia de segurança</h2>
+  <div class="g"><button id="exp">Baixar cópia</button><button id="imp">Restaurar cópia</button></div>
+  <input type="file" id="arq" accept=".json" hidden>
+ </div>
+</section>
+
+<section id="t3">
+ <div class="c"><h2>Promoções para testar</h2>
+  <p><b>3 Gourmet por R$ 14</b> (desconto de R$ 1).</p>
+  <p><b>6 do Sertão por R$ 11</b> (desconto de R$ 1).</p>
+  <p><b>1 Gourmet + 1 do Sertão por R$ 6,50</b> (desconto de R$ 0,50).</p>
+  <p><b>Cartão fidelidade:</b> a cada 10 Gourmet, ganha 1 do Sertão.</p>
+  <small>Antes, confira o custo de cada Flau para a promoção não tirar o lucro. Anote o desconto ao registrar a venda.</small>
+ </div>
+ <div class="c"><h2>Como vender mais</h2>
+  <p>📲 Poste os sabores do dia no status do WhatsApp, com foto e preço.</p>
+  <p>📦 Aceite encomendas para festas e fins de semana, com sinal pago.</p>
+  <p>📍 Venda nas horas quentes, perto de escolas, praças, academias e comércios.</p>
+  <p>💳 Aceite Pix e deixe o QR Code à vista.</p>
+  <p>⭐ Anote os sabores que acabam primeiro e produza mais deles.</p>
+  <p>🤝 Combine com um comércio para revender, pagando uma comissão.</p>
+ </div>
+ <div class="c"><h2>Nos meses de frio</h2>
+  <p>Faça menos sabores, venda por encomenda e teste sabores cremosos, como chocolate, paçoca e doce de leite.</p>
+ </div>
+ <div class="c"><h2>Combos</h2>
+  <p><b>Casal:</b> 2 Gourmet + 2 do Sertão por R$ 13 (desconto de R$ 1).</p>
+  <p><b>Família:</b> 5 Gourmet por R$ 23 (desconto de R$ 2).</p>
+  <p><b>Festa:</b> 20 Gourmet por R$ 90 (desconto de R$ 10).</p>
+  <p><b>Criançada:</b> 50 do Sertão por R$ 90 (desconto de R$ 10).</p>
+  <small>Confira o custo antes de anunciar.</small>
+ </div>
+ <div class="c" id="posts"><h2>Postagens prontas</h2>
+  <div class="row"><span>Calor batendo? 🥵 Hoje tem Flau geladinho! Gourmet R$ 5 e do Sertão R$ 2. Peça o seu 📲</span><button>Copiar</button></div>
+  <div class="row"><span>Qual sabor você quer ver na próxima semana? Responde aqui 👇</span><button>Copiar</button></div>
+  <div class="row"><span>Últimas unidades de hoje! 🏃‍♀️ Quem vai garantir?</span><button>Copiar</button></div>
+  <div class="row"><span>Festa no fim de semana? 🎉 20 Flaus Gourmet por R$ 90. Encomende até quinta.</span><button>Copiar</button></div>
+  <div class="row"><span>Sextou com Flau! 🍧 Combo Casal: 4 Flaus por R$ 13.</span><button>Copiar</button></div>
+ </div>
+ <div class="c"><h2>Rotina da semana</h2>
+  <p><b>Segunda:</b> cardápio. <b>Quarta:</b> enquete de sabores. <b>Sexta:</b> combo do fim de semana. <b>Todo dia:</b> um status com foto na hora mais quente.</p>
+ </div>
+</section>
+
+<nav><button class="on">🏠 Início</button><button>👛 Carteiras</button><button>📅 Ano</button><button>💡 Dicas</button></nav>
+
+<script>
+const $=id=>document.getElementById(id), KEY='flaus2027';
+const N='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ');
+const frio=m=>m>=4&&m<=6, meta=m=>{const q=metas[m]||(frio(m)?40:70);return{q,v:Math.round(q*16.4)}};
+const R=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const POTES=[['🛒','Mercadorias',45],['⛽','Combustível',15],['🏦','Reserva',20],['🏠','Salário',20]];
+const GK=KEY+'gastos';let gastos=[];
+const gOk=x=>x&&/^2027-(0[1-9]|1[0-2])-\d\d$/.test(x.d)&&typeof x.n==='string'&&Number.isInteger(x.c)&&x.c>0&&[0,1,2,3].includes(x.w);
+try{gastos=(JSON.parse(localStorage.getItem(GK))||[]).filter(gOk)}catch(e){}
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const valida=v=>v&&/^2027-(0[1-9]|1[0-2])-\d\d$/.test(v.d)&&Number.isInteger(v.g)&&Number.isInteger(v.t)&&v.g>=0&&v.t>=0&&(v.x===undefined||Number.isInteger(v.x)&&v.x>=0&&v.x<=v.g*500+v.t*200);
+let vendas=[];
+const MK=KEY+'metas';let metas={};
+const limpa=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,q])=>+k>=0&&+k<12&&Number.isInteger(q)&&q>0&&q<10000));
+try{metas=limpa(JSON.parse(localStorage.getItem(MK)))}catch(e){}
+try{vendas=(JSON.parse(localStorage.getItem(KEY))||[]).filter(valida)}catch(e){$('aviso').textContent='Não foi possível ler os dados salvos neste navegador.'}
+function gravar(){try{localStorage.setItem(KEY,JSON.stringify(vendas));localStorage.setItem(MK,JSON.stringify(metas));localStorage.setItem(GK,JSON.stringify(gastos))}catch(e){$('aviso').textContent='Atenção: este navegador não está salvando. Baixe uma cópia.'}}
+const valor=v=>v.g*500+v.t*200-(v.x||0), soma=l=>l.reduce((s,v)=>s+valor(v),0), qtd=l=>l.reduce((s,v)=>s+v.g+v.t,0);
+
+const hoje=new Date(), iso=new Date(hoje-hoje.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('data').value=iso.startsWith('2027')?iso:'2027-01-01';
+$('mes').innerHTML=N.map((n,i)=>`<option value="${i}">${n} 2027</option>`).join('');
+$('mes').value=+$('data').value.slice(5,7)-1;
+
+const CORES=['#00875a','#0077c8','#7b2cbf','#d1006f'];
+const divide=t=>{let resto=t;return POTES.map((p,i)=>{const x=i<3?Math.round(t*p[2]/100):resto;resto-=x;return x})};
+const somaG=l=>l.reduce((s,x)=>s+x.c,0);
+function carteiras(m){
+ const ent=divide(soma(vendas));
+ const vm=soma(vendas.filter(v=>+v.d.slice(5,7)-1===m)), gm=gastos.filter(x=>+x.d.slice(5,7)-1===m).sort((a,b)=>b.d.localeCompare(a.d));
+ $('balanco').innerHTML=`<h2>${N[m]}</h2><div class="row"><span>💰 Renda</span><b>${R(vm)}</b></div><div class="row"><span>🧾 Gastos</span><b>${R(somaG(gm))}</b></div><div class="row"><span>✅ Sobrou</span><b>${R(vm-somaG(gm))}</b></div>`;
+ $('potes').innerHTML=POTES.map((p,i)=>{const g=somaG(gastos.filter(x=>x.w===i));return `<div class="cart" style="background:${CORES[i]}">${p[0]} ${p[1]} (${p[2]}%)<b>${R(ent[i]-g)}</b>Entrou ${R(ent[i])}, gastou ${R(g)}</div>`}).join('');
+ $('gastos').innerHTML=gm.map(x=>`<div class="row"><div><b>${esc(x.n)}</b><br><small>${x.d.split('-').reverse().join('/')}, ${POTES[x.w][1]}</small></div><b>${R(x.c)}</b><button data-g="${gastos.indexOf(x)}">Excluir</button></div>`).join('')||'<small>Nenhum gasto neste mês.</small>';
+}
+function render(){
+ const m=+$('mes').value, mt=meta(m), l=vendas.filter(v=>+v.d.slice(5,7)-1===m).sort((a,b)=>b.d.localeCompare(a.d));
+ const g7=Math.round(mt.q*.7);$('meta').value=mt.q;
+ const t=soma(l), pc=Math.round(t/mt.v);
+ const a=frio(m)?['#2f8fd8','❄️ Alerta de Frio',`Produza menos, para não ter prejuízo. Sua meta: ${mt.q} Flaus por semana (${g7} gourmet e ${mt.q-g7} do Sertão).`]
+  :m===3?['#e8721c','⚠️ Comece a reduzir o estoque','O frio chega em maio. Compre menos ingredientes e vá baixando a produção.']
+  :['#ffb81c','☀️ Mês de calor',`Meta de ${mt.q} Flaus por semana (${g7} gourmet e ${mt.q-g7} do Sertão).`];
+ $('alerta').style.setProperty('--c',a[0]);
+ $('alerta').innerHTML=`<h2>${a[1]}</h2><p>${a[2]}</p>`;
+ $('resumo').innerHTML=`<h2>Resumo de ${N[m]}</h2><div class="big">${R(t)}</div><div class="bar"><i style="width:${Math.min(pc,100)}%"></i></div><p>${pc}% da meta de ${R(mt.v*100)}</p><small>${qtd(l)} de ${mt.q*4} Flaus (${l.reduce((s,v)=>s+v.g,0)} gourmet, ${l.reduce((s,v)=>s+v.t,0)} do Sertão)</small>`;
+ $('lista').innerHTML=l.map(v=>`<div class="row"><div><b>${v.d.split('-').reverse().join('/')}</b><br><small>${v.g} gourmet, ${v.t} do Sertão${v.x?', desconto '+R(v.x):''}</small></div><b>${R(valor(v))}</b><button data-i="${vendas.indexOf(v)}">Excluir</button></div>`).join('')||'<small>Nenhuma venda neste mês. Registre a primeira acima.</small>';
+ carteiras(m);
+}
+function ano(){
+ const max=Math.max(...N.map((n,i)=>meta(i).v));
+ $('graf').innerHTML=N.map((n,i)=>`<div>${meta(i).v}<i style="height:${meta(i).v/max*130}px;background:${frio(i)?'#2f8fd8':'var(--uva)'}"></i>${n.slice(0,3)}</div>`).join('');
+$('meses').innerHTML=N.map((n,i)=>`<div class="row"><span>${frio(i)?'❄️':'☀️'} ${n}</span><small>${frio(i)?'Frio':'Calor'}, ${meta(i).q} Flaus/semana</small></div>`).join('');
+}
+const q=id=>Number($(id).value||0);
+const desc=()=>Math.round(q('dc')*100);
+$('qg').oninput=$('qt').oninput=$('dc').oninput=()=>$('tot').textContent=R(Math.max(0,q('qg')*500+q('qt')*200-desc()));
+$('salvar').onclick=()=>{
+ const v={d:$('data').value,g:q('qg'),t:q('qt'),x:desc()};
+ if(!valida(v)||!(v.g+v.t)){$('msg').textContent='Informe uma data de 2027 e quantidades inteiras. O desconto não pode passar do total.';return}
+ vendas.push(v);gravar();$('qg').value=$('qt').value=$('dc').value='';$('tot').textContent=R(0);
+ $('msg').textContent='Venda salva: '+R(valor(v));$('mes').value=+v.d.slice(5,7)-1;render();
+};
+$('lista').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar?';return}
+ vendas.splice(+b.dataset.i,1);gravar();render();
+};
+$('mes').onchange=()=>{$('mm').textContent='';render()};
+$('smeta').onclick=()=>{const n=q('meta');if(!Number.isInteger(n)||n<1||n>9999){$('mm').textContent='Digite um número inteiro de Flaus.';return}
+ metas[$('mes').value]=n;gravar();render();ano();$('mm').textContent='Meta salva.'};
+$('pmeta').onclick=()=>{delete metas[$('mes').value];gravar();render();ano();$('mm').textContent='Meta padrão restaurada.'};
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
+ document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');$('t'+i).classList.add('on');scrollTo(0,0);
+});
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({vendas,metas,gastos})],{type:'application/json'}));a.download='copia-flaus.json';a.click()};
+$('imp').onclick=()=>$('arq').click();
+$('arq').onchange=async e=>{
+ try{const d=JSON.parse(await e.target.files[0].text());const l=Array.isArray(d)?d:d.vendas;if(!Array.isArray(l)||!l.every(valida))throw 0;
+  vendas=l;metas=limpa(d.metas);gastos=(d.gastos||[]).filter(gOk);gravar();render();ano();$('aviso').textContent='Cópia restaurada.'}
+ catch(x){$('aviso').textContent='Esse arquivo não é uma cópia válida.'}
+ e.target.value='';
+};
+$('posts').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const el=b.previousElementSibling;
+ try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copiado'}
+ catch(x){getSelection().selectAllChildren(el);b.textContent=document.execCommand('copy')?'Copiado':'Segure o texto'}
+};
+$('gw').innerHTML=POTES.map((p,i)=>`<option value="${i}">${p[1]}</option>`).join('');
+$('gd').value=$('data').value;
+$('sg').onclick=()=>{
+ const x={d:$('gd').value,n:$('gn').value.trim()||'Gasto',c:Math.round(q('gv')*100),w:+$('gw').value};
+ if(!gOk(x)){$('gm').textContent='Informe uma data de 2027 e um valor.';return}
+ gastos.push(x);gravar();$('gn').value=$('gv').value='';$('mes').value=+x.d.slice(5,7)-1;render();$('gm').textContent='Gasto salvo: '+R(x.c);
+};
+$('gastos').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar?';return}
+ gastos.splice(+b.dataset.g,1);gravar();render();
+};
+ano();render();
+</script>
+</body>
+</html>
